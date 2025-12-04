@@ -48,11 +48,11 @@ printf("\n7|8|9");
     }
     else
     {
-printf("\n%c|%c|%c",arrptr[0],arrptr[1],arrptr[2]);
-printf("\n_____");
-printf("\n%c|%c|%c",arrptr[3],arrptr[4],arrptr[5]);
-printf("\n_____");
-printf("\n%c|%c|%c",arrptr[6],arrptr[7],arrptr[8]);
+printf("\n\t|\t %c|\t%c| \t%c|",arrptr[0],arrptr[1],arrptr[2]);
+printf("\n\t|_____________________|");
+printf("\n\t|\t %c|\t%c| \t%c|",arrptr[3],arrptr[4],arrptr[5]);
+printf("\n\t|_____________________|");
+printf("\n\t|\t %c|\t%c| \t%c|",arrptr[6],arrptr[7],arrptr[8]);
     }
 }
 int check_win(char* arrptr)
@@ -64,29 +64,38 @@ int check_win(char* arrptr)
     {
         current=arrptr[i];
         j=i;
-        while(current==arrptr[i])
+        while(current==arrptr[i]&&arrptr[i]!=0)//all_0_make_it_win_immiditealy.
         {
             j++;
             current=arrptr[j];
         }
-        if(j=i+3)
-        {arrptr[0]=current;return 1;}
+        if(j==i+3)
+        {printf("\nFirst loop");arrptr[0]=current;return 1;}
     }
     for(i=0;i<3;i++)//vertical check
     {
         j=i;
-        while(current==arrptr[i])
+        while(current==arrptr[i]&&arrptr[i]!=0)
         {
             j+=3;
             current=arrptr[j];
         }
         if(j==i+9)
-        {arrptr[0]=current;return 1;}
+        {printf("\nFirst loop");arrptr[0]=current;return 1;}
     }
     /*for(i;i;i)//diagional check
     {}*/
-   if(arrptr[0]==arrptr[4]==arrptr[8]||arrptr[2]==arrptr[4]==arrptr[6])
-   {arrptr[0]=arrptr[4];return 1;}//4,is,common,in,both,whatever,sign,won,is,in,4.
+   //if(arrptr[4]!=0&&(arrptr[0]==arrptr[4]==arrptr[8]||arrptr[2]==arrptr[4]==arrptr[6]))
+   //above is issue
+   //ex.
+   //for
+   //arrptr[0]==arrptr[4]==arrptr[8]
+   //arrptr[0]==arrptr[4] this is solved first 
+   //it becomes 0 or 1 depending on true or false
+   //consider 0
+   //0==arrptr[8] happens afterwards causing errors.
+   if(arrptr[4]!=0&&((arrptr[0]==arrptr[4]&&arrptr[4]==arrptr[8])||(arrptr[2]==arrptr[4]&&arrptr[4]==arrptr[6])))
+   {printf("\nThird loop");arrptr[0]=arrptr[4];return 1;}//4,is,common,in,both,whatever,sign,won,is,in,4.
     return 0;
 }
 void play(int turn,char *arrptr)
@@ -94,8 +103,8 @@ void play(int turn,char *arrptr)
     int mark;
     if(turn%2==0)//second Guys turn
     {
-printf("2'nd Guys turn");
-printf("Enter wheare to Mark");
+printf("\n2'nd Guys turn");
+printf("\nEnter wheare to Mark");
 scanf("%d",&mark);
 if(arrptr[mark-1]!=0)//NUll replaced with 0.
 {
@@ -111,8 +120,8 @@ printf("\nsucessfully ploted X at %d",mark);
     }
     else//First guys turn
     {
-printf("1'st Guys turn");
-printf("Enter wheare to Mark");
+printf("\n1'st Guys turn");
+printf("\nEnter wheare to Mark");
 scanf("%d",&mark);
 if(arrptr[mark-1]!=0)
 {
