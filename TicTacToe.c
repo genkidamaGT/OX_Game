@@ -4,6 +4,7 @@ void OX_game();
 void display(char*);
 int check_win(char*);
 void play(int,char*);
+int li_serch(char*);
 int main(void)
 {
     int choice=1;
@@ -31,7 +32,7 @@ void OX_game()
         display(arrptr);
         victory=check_win(arrptr);
     }
-    printf("\nGame complete %c won",arrptr[0]);//whoever,won,is,in,arrptr[0].
+    printf("\nGame complete %s won",arrptr[0]==0?'no_one':arrptr[0]);//whoever,won,is,in,arrptr[0].if,arrptr[0]==0,print,no_one,won
     display(arrptr);
     free(arrptr);
 }
@@ -98,8 +99,8 @@ int check_win(char* arrptr)
    //consider 0
    //0==arrptr[8] happens afterwards causing errors.
    if(arrptr[4]!=0&&((arrptr[0]==arrptr[4]&&arrptr[4]==arrptr[8])||(arrptr[2]==arrptr[4]&&arrptr[4]==arrptr[6])))
-   {printf("\nThird loop");arrptr[0]=arrptr[4];return 1;}//4,is,common,in,both,whatever,sign,won,is,in,4.
-    return 0;
+   {printf("\nThird loop");arrptr[0]=arrptr[4];return 1;}//4,is,common,in,both,whatever,sign,won,is,in,4. 
+   return li_serch(arrptr);//perform li serch to see if the game is complete or not
 }
 void play(int turn,char *arrptr)
 {
@@ -109,9 +110,9 @@ void play(int turn,char *arrptr)
 printf("\n2'nd Guys turn");
 printf("\nEnter wheare to Mark");
 scanf("%d",&mark);
-if(arrptr[mark-1]!=0)//NUll replaced with 0.
+if(arrptr[mark-1]!=0||mark>9||mark<1)//NUll replaced with 0.
 {
-printf("\n%d is occupied",mark);
+printf("\n%d is occupied or does not exist",mark);
 printf("\nInvalid Choice");
 play(turn,arrptr);
 }
@@ -126,9 +127,9 @@ printf("\nsucessfully ploted X at %d",mark);
 printf("\n1'st Guys turn");
 printf("\nEnter wheare to Mark");
 scanf("%d",&mark);
-if(arrptr[mark-1]!=0)
+if(arrptr[mark-1]!=0||mark>9||mark<1)
 {
-printf("\n%d is occupied",mark);
+printf("\n%d is occupied or does not exist",mark);
 printf("\nInvalid Choice");
 play(turn,arrptr);
 }
@@ -138,4 +139,18 @@ arrptr[mark-1]='O';
 printf("\nsucessfully ploted O at %d",mark);
 }
     }
+}
+int li_serch(char *arrptr)
+{
+    int size=sizeof(arrptr),i=0;
+    for(i=0;i<size;i++)
+    {
+        if(arrptr[i]==0)//game has space
+        {
+            return 0;
+        }
+    }
+    arrptr[0]=0;//so we know why we exited see line 35
+    //all blocks filled no space left to play
+    return 1;
 }
