@@ -2,6 +2,8 @@
 #include<stdlib.h>
 void OX_game();
 void display(char*);
+int check_win(char*);
+void play(int,char*);
 int main(void)
 {
     int choice=1;
@@ -18,13 +20,14 @@ void OX_game()
 {
     char *arrptr;
     int victory=0,turn=0;
-    arrptr=(char*)malloc(9*sizeof(char));
-    arrptr[0,1,2,3,4,5,6,7,8]=NULL;//set all null
+    arrptr=(char*)calloc(9,sizeof(char));//here,calloc,set,all,of,them,to,0,automatically.
+    //arrptr=(char*)malloc(9*sizeof(char));
+    //arrptr[0,1,2,3,4,5,6,7,8]=NULL;//set all null
     display(NULL);
     while(victory!=1)
     {
         turn++;
-        Play(turn,arrptr);
+        play(turn,arrptr);
         display(arrptr);
         victory=check_win(arrptr);
     }
@@ -92,9 +95,9 @@ void play(int turn,char *arrptr)
     if(turn%2==0)//second Guys turn
     {
 printf("2'nd Guys turn");
-print1("Enter wheare to Mark");
+printf("Enter wheare to Mark");
 scanf("%d",&mark);
-if(arrptr[mark-1]!=NULL)
+if(arrptr[mark-1]!=0)//NUll replaced with 0.
 {
 printf("\n%d is occupied",mark);
 printf("\nInvalid Choice");
@@ -103,15 +106,15 @@ play(turn,arrptr);
 else
 {
 arrptr[mark-1]='X';
-printf("\nsucessfully ploted at %d",mark);
+printf("\nsucessfully ploted X at %d",mark);
 }
     }
     else//First guys turn
     {
 printf("1'st Guys turn");
-print1("Enter wheare to Mark");
+printf("Enter wheare to Mark");
 scanf("%d",&mark);
-if(arrptr[mark-1]!=NULL)
+if(arrptr[mark-1]!=0)
 {
 printf("\n%d is occupied",mark);
 printf("\nInvalid Choice");
@@ -120,7 +123,7 @@ play(turn,arrptr);
 else
 {
 arrptr[mark-1]='O';
-printf("\nsucessfully ploted at %d",mark);
+printf("\nsucessfully ploted O at %d",mark);
 }
     }
 }
