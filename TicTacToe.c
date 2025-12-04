@@ -19,14 +19,18 @@ void OX_game()
     char *arrptr;
     int victory=0,turn=0;
     arrptr=(char*)malloc(9*sizeof(char));
+    arrptr[0,1,2,3,4,5,6,7,8]=NULL;//set all null
     display(NULL);
     while(victory!=1)
     {
         turn++;
         Play(turn,arrptr);
         display(arrptr);
-        victory=check_win();
+        victory=check_win(arrptr);
     }
+    printf("\nGame complete %c won",arrptr[0]);//whoever,won,is,in,arrptr[0].
+    display(arrptr);
+    free(arrptr);
 }
 void display(char* arrptr)
 {
@@ -48,17 +52,39 @@ printf("\n_____");
 printf("\n%c|%c|%c",arrptr[6],arrptr[7],arrptr[8]);
     }
 }
-int check_win()
+int check_win(char* arrptr)
 {
-    int win;
-    if(win)
+    int i=0,j=0,size=0;
+    char current;
+    size=sizeof(arrptr);
+    for(i=0;i<size;i+=3)//horizontalcheck
     {
-        return 1;
+        current=arrptr[i];
+        j=i;
+        while(current==arrptr[i])
+        {
+            j++;
+            current=arrptr[j];
+        }
+        if(j=i+3)
+        {arrptr[0]=current;return 1;}
     }
-    else
+    for(i=0;i<3;i++)//vertical check
     {
-        return 0;
+        j=i;
+        while(current==arrptr[i])
+        {
+            j+=3;
+            current=arrptr[j];
+        }
+        if(j==i+9)
+        {arrptr[0]=current;return 1;}
     }
+    /*for(i;i;i)//diagional check
+    {}*/
+   if(arrptr[0]==arrptr[4]==arrptr[8]||arrptr[2]==arrptr[4]==arrptr[6])
+   {arrptr[0]=arrptr[4];return 1;}//4,is,common,in,both,whatever,sign,won,is,in,4.
+    return 0;
 }
 void play(int turn,char *arrptr)
 {
@@ -68,9 +94,33 @@ void play(int turn,char *arrptr)
 printf("2'nd Guys turn");
 print1("Enter wheare to Mark");
 scanf("%d",&mark);
+if(arrptr[mark-1]!=NULL)
+{
+printf("\n%d is occupied",mark);
+printf("\nInvalid Choice");
+play(turn,arrptr);
+}
+else
+{
+arrptr[mark-1]='X';
+printf("\nsucessfully ploted at %d",mark);
+}
     }
     else//First guys turn
     {
 printf("1'st Guys turn");
+print1("Enter wheare to Mark");
+scanf("%d",&mark);
+if(arrptr[mark-1]!=NULL)
+{
+printf("\n%d is occupied",mark);
+printf("\nInvalid Choice");
+play(turn,arrptr);
+}
+else
+{
+arrptr[mark-1]='O';
+printf("\nsucessfully ploted at %d",mark);
+}
     }
 }
