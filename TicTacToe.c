@@ -32,6 +32,7 @@ void OX_game()
         display(arrptr);
         victory=check_win(arrptr);
     }
+    printf("\nExited");
     printf("\nGame complete %s won",arrptr[0]==0?'no_one':arrptr[0]);//whoever,won,is,in,arrptr[0].if,arrptr[0]==0,print,no_one,won
     display(arrptr);
     free(arrptr);
@@ -61,9 +62,9 @@ printf("\n\t|\t %c|\t%c| \t%c|",arrptr[6]==0?'_':arrptr[6],arrptr[7]==0?'_':arrp
 }
 int check_win(char* arrptr)
 {
-    int i=0,j=0,size=0;
+    int i=0,j=0,size=0,serch_value=0;
     char current;
-    size=sizeof(arrptr);
+    size=8;
     for(i=0;i<size;i+=3)//horizontalcheck
     {
         current=arrptr[i];
@@ -78,6 +79,7 @@ int check_win(char* arrptr)
     }
     for(i=0;i<3;i++)//vertical check
     {
+        //Not working for condition i=2
         j=i;
         while(current==arrptr[i]&&arrptr[i]!=0)
         {
@@ -85,7 +87,7 @@ int check_win(char* arrptr)
             current=arrptr[j];
         }
         if(j==i+9)
-        {printf("\nFirst loop");arrptr[0]=current;return 1;}
+        {printf("\nsecond loop");arrptr[0]=current;return 1;}
     }
     /*for(i;i;i)//diagional check
     {}*/
@@ -100,7 +102,8 @@ int check_win(char* arrptr)
    //0==arrptr[8] happens afterwards causing errors.
    if(arrptr[4]!=0&&((arrptr[0]==arrptr[4]&&arrptr[4]==arrptr[8])||(arrptr[2]==arrptr[4]&&arrptr[4]==arrptr[6])))
    {printf("\nThird loop");arrptr[0]=arrptr[4];return 1;}//4,is,common,in,both,whatever,sign,won,is,in,4. 
-   return li_serch(arrptr);//perform li serch to see if the game is complete or not
+   serch_value=li_serch(arrptr);//perform li serch to see if the game is complete or not
+   return serch_value;
 }
 void play(int turn,char *arrptr)
 {
@@ -142,14 +145,16 @@ printf("\nsucessfully ploted O at %d",mark);
 }
 int li_serch(char *arrptr)
 {
-    int size=sizeof(arrptr),i=0;
+    int size=8,i=0;
     for(i=0;i<size;i++)
     {
         if(arrptr[i]==0)//game has space
         {
+            printf("\nCheck%d",i+1);
             return 0;
         }
     }
+    printf("\nSpace found to be full");
     arrptr[0]=0;//so we know why we exited see line 35
     //all blocks filled no space left to play
     return 1;
