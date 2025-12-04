@@ -48,11 +48,14 @@ printf("\n7|8|9");
     }
     else
     {
-printf("\n\t|\t %c|\t%c| \t%c|",arrptr[0],arrptr[1],arrptr[2]);
-printf("\n\t|_____________________|");
-printf("\n\t|\t %c|\t%c| \t%c|",arrptr[3],arrptr[4],arrptr[5]);
-printf("\n\t|_____________________|");
-printf("\n\t|\t %c|\t%c| \t%c|",arrptr[6],arrptr[7],arrptr[8]);
+        //display isue fix arrptr[0]==0?'_':arrptr[0] now when \0 it prints _ in place of nothing
+        //no fix like that needed.
+        //needed.
+printf("\n\t|\t %c|\t%c| \t%c|",arrptr[0]==0?'_':arrptr[0],arrptr[1]==0?'_':arrptr[1],arrptr[2]==0?'_':arrptr[2]);
+printf("\n\t|_________|______|_______|");
+printf("\n\t|\t %c|\t%c| \t%c|",arrptr[3]==0?'_':arrptr[3],arrptr[4]==0?'_':arrptr[4],arrptr[5]==0?'_':arrptr[5]);
+printf("\n\t|_________|______|_______|");
+printf("\n\t|\t %c|\t%c| \t%c|",arrptr[6]==0?'_':arrptr[6],arrptr[7]==0?'_':arrptr[7],arrptr[8]==0?'_':arrptr[8]);
     }
 }
 int check_win(char* arrptr)
