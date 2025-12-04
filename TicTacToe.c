@@ -1,0 +1,76 @@
+#include<stdio.h>
+#include<stdlib.h>
+void OX_game();
+void display(char*);
+int main(void)
+{
+    int choice=1;
+    printf("\nOX Game is initiated");
+    while(choice)
+    {
+        OX_game();
+        printf("\nENter 0 to exit");
+        scanf("%d",&choice);
+    }  
+        return 0;
+}
+void OX_game()
+{
+    char *arrptr;
+    int victory=0,turn=0;
+    arrptr=(char*)malloc(9*sizeof(char));
+    display(NULL);
+    while(victory!=1)
+    {
+        turn++;
+        Play(turn,arrptr);
+        display(arrptr);
+        victory=check_win();
+    }
+}
+void display(char* arrptr)
+{
+    if(arrptr==NULL)
+    {
+printf("Selection is as below");
+printf("\n1|2|3");
+printf("\n_____");
+printf("\n4|5|6");
+printf("\n_____");
+printf("\n7|8|9");        
+    }
+    else
+    {
+printf("\n%c|%c|%c",arrptr[0],arrptr[1],arrptr[2]);
+printf("\n_____");
+printf("\n%c|%c|%c",arrptr[3],arrptr[4],arrptr[5]);
+printf("\n_____");
+printf("\n%c|%c|%c",arrptr[6],arrptr[7],arrptr[8]);
+    }
+}
+int check_win()
+{
+    int win;
+    if(win)
+    {
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+void play(int turn,char *arrptr)
+{
+    int mark;
+    if(turn%2==0)//second Guys turn
+    {
+printf("2'nd Guys turn");
+print1("Enter wheare to Mark");
+scanf("%d",&mark);
+    }
+    else//First guys turn
+    {
+printf("1'st Guys turn");
+    }
+}
