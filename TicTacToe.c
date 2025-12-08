@@ -1,6 +1,8 @@
 #include<stdio.h>
 #include<stdlib.h>
 #include<string.h>
+#include<windows.h>
+#include<mmsystem.h>
 void OX_game();
 void display(char*);
 int check_win(char*);
@@ -22,7 +24,7 @@ void OX_game()
 {
     char *arrptr,state[6]={'\0'};
     int victory=0,turn=0;
-    arrptr=(char*)calloc(9,sizeof(char));
+    arrptr=(char*)calloc(10,sizeof(char));
     display(NULL);
     while(victory!=1)
     {
@@ -32,10 +34,10 @@ void OX_game()
         victory=check_win(arrptr);
     }
     printf("\nExited");
-    if(arrptr[0]==0)
+    if(arrptr[9]==0)
     {strcpy(state,"no_one");}
     else
-    {state[0]=arrptr[0];state[1]='\0';}
+    {state[0]=arrptr[9];state[1]='\0';}
     printf("\nGame complete %s won",state);
     display(arrptr);
     free(arrptr);
@@ -65,10 +67,9 @@ printf("\n\t|\t %c|\t%c| \t%c|",arrptr[6]==0?'_':arrptr[6],arrptr[7]==0?'_':arrp
 }
 int check_win(char* arrptr)
 {
-    int i=0,j=0,size=0,serch_value=0;
+    int i=0,j=0,serch_value=0;
     char current;
-    size=9;
-    for(i=0;i<size;i+=3)
+    for(i=0;i<9;i+=3)
     {
         current=arrptr[i];
         j=i;
@@ -78,7 +79,7 @@ int check_win(char* arrptr)
             current=arrptr[j];
         }
         if(j==i+3)
-        {printf("\nFirst loop");arrptr[0]=arrptr[i];return 1;}
+        {printf("\nFirst loop");arrptr[9]=arrptr[i];PlaySound(TEXT("G:\\MEDIA\\songs\\WAV\\1765204909_yooooooooooo_VKMw2it8dQY_default.wav"),NULL,SND_FILENAME|SND_ASYNC);sleep(3000);return 1;}
     }
     for(i=0;i<3;i++)
     {
@@ -90,10 +91,10 @@ int check_win(char* arrptr)
             current=arrptr[j];
         }
         if(j==i+9)
-        {printf("\nsecond loop");arrptr[0]=arrptr[i];return 1;}
+        {printf("\nsecond loop");arrptr[9]=arrptr[i];PlaySound(TEXT("G:\\MEDIA\\songs\\WAV\\1765204909_yooooooooooo_VKMw2it8dQY_default.wav"),NULL,SND_FILENAME|SND_ASYNC);sleep(3000); 1;}
     }
    if(arrptr[4]!=0&&((arrptr[0]==arrptr[4]&&arrptr[4]==arrptr[8])||(arrptr[2]==arrptr[4]&&arrptr[4]==arrptr[6])))
-   {printf("\nThird loop");arrptr[0]=arrptr[4];return 1;}
+   {printf("\nThird loop");arrptr[9]=arrptr[4];PlaySound(TEXT("G:\\MEDIA\\songs\\WAV\\1765204909_yooooooooooo_VKMw2it8dQY_default.wav"),NULL,SND_FILENAME|SND_ASYNC);sleep(3000);return 1;}
    serch_value=li_serch(arrptr);
    return serch_value;
 }
@@ -137,8 +138,8 @@ printf("\nsucessfully ploted O at %d",mark);
 }
 int li_serch(char *arrptr)
 {
-    int size=9,i=0;
-    for(i=0;i<size;i++)
+    int i=0;
+    for(i=0;i<9;i++)
     {
         if(arrptr[i]==0)
         {
@@ -147,6 +148,6 @@ int li_serch(char *arrptr)
         }
     }
     printf("\nSpace found to be full");
-    arrptr[0]=0;
+    arrptr[9]=0;
     return 1;
 }
