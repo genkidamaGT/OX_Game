@@ -3,6 +3,7 @@
 #include<string.h>
 #include<windows.h>
 #include<mmsystem.h>
+#pragma comment(lib,"winmm.lib")
 void OX_game();
 void display(char*);
 int check_win(char*);
@@ -79,7 +80,7 @@ int check_win(char* arrptr)
             current=arrptr[j];
         }
         if(j==i+3)
-        {printf("\nFirst loop");arrptr[9]=arrptr[i];PlaySound(TEXT("G:\\MEDIA\\songs\\WAV\\1765204909_yooooooooooo_VKMw2it8dQY_default.wav"),NULL,SND_FILENAME|SND_ASYNC);sleep(3000);return 1;}
+        {printf("\nFirst loop");arrptr[9]=arrptr[i];PlaySound(TEXT("G:\\MEDIA\\songs\\WAV\\1765204909_yooooooooooo_VKMw2it8dQY_default.wav"),NULL,SND_FILENAME|SND_ASYNC);Sleep(3000);return 1;}
     }
     for(i=0;i<3;i++)
     {
@@ -91,10 +92,10 @@ int check_win(char* arrptr)
             current=arrptr[j];
         }
         if(j==i+9)
-        {printf("\nsecond loop");arrptr[9]=arrptr[i];PlaySound(TEXT("G:\\MEDIA\\songs\\WAV\\1765204909_yooooooooooo_VKMw2it8dQY_default.wav"),NULL,SND_FILENAME|SND_ASYNC);sleep(3000); 1;}
+        {printf("\nsecond loop");arrptr[9]=arrptr[i];PlaySound(TEXT("G:\\MEDIA\\songs\\WAV\\1765204909_yooooooooooo_VKMw2it8dQY_default.wav"),NULL,SND_FILENAME|SND_ASYNC);Sleep(3000); 1;}
     }
    if(arrptr[4]!=0&&((arrptr[0]==arrptr[4]&&arrptr[4]==arrptr[8])||(arrptr[2]==arrptr[4]&&arrptr[4]==arrptr[6])))
-   {printf("\nThird loop");arrptr[9]=arrptr[4];PlaySound(TEXT("G:\\MEDIA\\songs\\WAV\\1765204909_yooooooooooo_VKMw2it8dQY_default.wav"),NULL,SND_FILENAME|SND_ASYNC);sleep(3000);return 1;}
+   {printf("\nThird loop");arrptr[9]=arrptr[4];PlaySound(TEXT("G:\\MEDIA\\songs\\WAV\\1765204909_yooooooooooo_VKMw2it8dQY_default.wav"),NULL,SND_FILENAME|SND_ASYNC);Sleep(3000);return 1;}
    serch_value=li_serch(arrptr);
    return serch_value;
 }
