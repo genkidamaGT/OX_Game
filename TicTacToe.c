@@ -20,11 +20,9 @@ int main(void)
 }
 void OX_game()
 {
-    char *arrptr,state[6]={'\0'};//here state is string arrptr is char * not string
+    char *arrptr,state[6]={'\0'};
     int victory=0,turn=0;
-    arrptr=(char*)calloc(9,sizeof(char));//here,calloc,set,all,of,them,to,0,automatically.
-    //arrptr=(char*)malloc(9*sizeof(char));
-    //arrptr[0,1,2,3,4,5,6,7,8]=NULL;//set all null
+    arrptr=(char*)calloc(9,sizeof(char));
     display(NULL);
     while(victory!=1)
     {
@@ -38,10 +36,7 @@ void OX_game()
     {strcpy(state,"no_one");}
     else
     {state[0]=arrptr[0];state[1]='\0';}
-    //sprintf(state,"%s",arrptr[0]=='\0'?"no_one":(char[]){arrptr[0],'\0'});Learn whatever this is
-    //(arrptr[0]==0)?strcpy(state,"no_one"):(state[0]=(char)arrptr[0],state[1]='\0');
-    //strcpy(state,arrptr[0]==0?'no_one':arrptr[0]);
-    printf("\nGame complete %s won",state);//whoever,won,is,in,arrptr[0].if,arrptr[0]==0,print,no_one,won
+    printf("\nGame complete %s won",state);
     display(arrptr);
     free(arrptr);
 }
@@ -72,22 +67,21 @@ int check_win(char* arrptr)
 {
     int i=0,j=0,size=0,serch_value=0;
     char current;
-    size=8;
-    for(i=0;i<size;i+=3)//horizontalcheck
+    size=9;
+    for(i=0;i<size;i+=3)
     {
         current=arrptr[i];
         j=i;
-        while(current==arrptr[i]&&arrptr[i]!=0)//all_0_make_it_win_immiditealy.
+        while(current==arrptr[i]&&arrptr[i]!=0)
         {
             j++;
             current=arrptr[j];
         }
         if(j==i+3)
-        {printf("\nFirst loop");arrptr[0]=current;return 1;}
+        {printf("\nFirst loop");arrptr[0]=arrptr[i];return 1;}
     }
-    for(i=0;i<3;i++)//vertical check
+    for(i=0;i<3;i++)
     {
-        //Not working for condition i=2
         current=arrptr[i];
         j=i;
         while(current==arrptr[i]&&arrptr[i]!=0)
@@ -96,33 +90,22 @@ int check_win(char* arrptr)
             current=arrptr[j];
         }
         if(j==i+9)
-        {printf("\nsecond loop");arrptr[0]=current;return 1;}
+        {printf("\nsecond loop");arrptr[0]=arrptr[i];return 1;}
     }
-    /*for(i;i;i)//diagional check
-    {}*/
-   //if(arrptr[4]!=0&&(arrptr[0]==arrptr[4]==arrptr[8]||arrptr[2]==arrptr[4]==arrptr[6]))
-   //above is issue
-   //ex.
-   //for
-   //arrptr[0]==arrptr[4]==arrptr[8]
-   //arrptr[0]==arrptr[4] this is solved first 
-   //it becomes 0 or 1 depending on true or false
-   //consider 0
-   //0==arrptr[8] happens afterwards causing errors.
    if(arrptr[4]!=0&&((arrptr[0]==arrptr[4]&&arrptr[4]==arrptr[8])||(arrptr[2]==arrptr[4]&&arrptr[4]==arrptr[6])))
-   {printf("\nThird loop");arrptr[0]=arrptr[4];return 1;}//4,is,common,in,both,whatever,sign,won,is,in,4. 
-   serch_value=li_serch(arrptr);//perform li serch to see if the game is complete or not
+   {printf("\nThird loop");arrptr[0]=arrptr[4];return 1;}
+   serch_value=li_serch(arrptr);
    return serch_value;
 }
 void play(int turn,char *arrptr)
 {
     int mark;
-    if(turn%2==0)//second Guys turn
+    if(turn%2==0)
     {
 printf("\n2'nd Guys turn");
 printf("\nEnter wheare to Mark");
 scanf("%d",&mark);
-if(arrptr[mark-1]!=0||mark>9||mark<1)//NUll replaced with 0.
+if(arrptr[mark-1]!=0||mark>9||mark<1)
 {
 printf("\n%d is occupied or does not exist",mark);
 printf("\nInvalid Choice");
@@ -134,7 +117,7 @@ arrptr[mark-1]='X';
 printf("\nsucessfully ploted X at %d",mark);
 }
     }
-    else//First guys turn
+    else
     {
 printf("\n1'st Guys turn");
 printf("\nEnter wheare to Mark");
@@ -157,14 +140,13 @@ int li_serch(char *arrptr)
     int size=9,i=0;
     for(i=0;i<size;i++)
     {
-        if(arrptr[i]==0)//game has space
+        if(arrptr[i]==0)
         {
             printf("\nCheck%d",i+1);
             return 0;
         }
     }
     printf("\nSpace found to be full");
-    arrptr[0]=0;//so we know why we exited see line 35
-    //all blocks filled no space left to play
+    arrptr[0]=0;
     return 1;
 }
