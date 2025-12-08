@@ -4,7 +4,7 @@
 void OX_game();
 void display(char*);
 int check_win(char*);
-void play(int,char*);
+void play(int,char*,char**);
 int li_serch(char*);
 int main(void)
 {
@@ -20,14 +20,21 @@ int main(void)
 }
 void OX_game()
 {
-    char *arrptr,state[6]={'\0'};
-    int victory=0,turn=0;
+    char *arrptr,**player,state[6]={'\0'};
+    int victory=0,turn=0,i=0;
     arrptr=(char*)calloc(10,sizeof(char));
+    player=(char**)calloc(2,sizeof(char*));
+    for(i=0;i<2;i++)
+    {
+    player[i]=(char*)calloc(20,sizeof(char));
+    printf("\nEnter Player %d name",i);
+    scanf("%s",&player[i]);
+    }
     display(NULL);
     while(victory!=1)
     {
         turn++;
-        play(turn,arrptr);
+        play(turn,arrptr,player);
         display(arrptr);
         victory=check_win(arrptr);
     }
@@ -96,9 +103,10 @@ int check_win(char* arrptr)
    serch_value=li_serch(arrptr);
    return serch_value;
 }
-void play(int turn,char *arrptr)
+void play(int turn,char *arrptr,char **player)
 {
-    int mark;
+    printf("");
+    /*int mark;
     if(turn%2==0)
     {
 printf("\n2'nd Guys turn");
@@ -133,6 +141,7 @@ arrptr[mark-1]='O';
 printf("\nsucessfully ploted O at %d",mark);
 }
     }
+*/
 }
 int li_serch(char *arrptr)
 {
