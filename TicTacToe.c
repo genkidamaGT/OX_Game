@@ -1,5 +1,6 @@
 #include<stdio.h>
 #include<stdlib.h>
+#include<string.h>
 void OX_game();
 void display(char*);
 int check_win(char*);
@@ -19,7 +20,7 @@ int main(void)
 }
 void OX_game()
 {
-    char *arrptr;
+    char *arrptr,state[6]={'\0'};//here state is string arrptr is char * not string
     int victory=0,turn=0;
     arrptr=(char*)calloc(9,sizeof(char));//here,calloc,set,all,of,them,to,0,automatically.
     //arrptr=(char*)malloc(9*sizeof(char));
@@ -33,7 +34,14 @@ void OX_game()
         victory=check_win(arrptr);
     }
     printf("\nExited");
-    printf("\nGame complete %s won",arrptr[0]==0?'no_one':arrptr[0]);//whoever,won,is,in,arrptr[0].if,arrptr[0]==0,print,no_one,won
+    if(arrptr[0]==0)
+    {strcpy(state,"no_one");}
+    else
+    {state[0]=arrptr[0];state[1]='\0';}
+    //sprintf(state,"%s",arrptr[0]=='\0'?"no_one":(char[]){arrptr[0],'\0'});Learn whatever this is
+    //(arrptr[0]==0)?strcpy(state,"no_one"):(state[0]=(char)arrptr[0],state[1]='\0');
+    //strcpy(state,arrptr[0]==0?'no_one':arrptr[0]);
+    printf("\nGame complete %s won",state);//whoever,won,is,in,arrptr[0].if,arrptr[0]==0,print,no_one,won
     display(arrptr);
     free(arrptr);
 }
@@ -80,6 +88,7 @@ int check_win(char* arrptr)
     for(i=0;i<3;i++)//vertical check
     {
         //Not working for condition i=2
+        current=arrptr[i];
         j=i;
         while(current==arrptr[i]&&arrptr[i]!=0)
         {
@@ -145,7 +154,7 @@ printf("\nsucessfully ploted O at %d",mark);
 }
 int li_serch(char *arrptr)
 {
-    int size=8,i=0;
+    int size=9,i=0;
     for(i=0;i<size;i++)
     {
         if(arrptr[i]==0)//game has space
