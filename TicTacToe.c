@@ -28,15 +28,13 @@ void OX_game()
     {
         player[i] = (char *)calloc(20, sizeof(char));
         printf("\nEnter Player %d name", i+1);
-        scanf("%s", player[i]);//no & here
+        scanf("%s", player[i]);
     }
     display(NULL);
         while (victory != 1)
         {
             turn++;
-            //printf("\nBefour play"); checkline
             play(turn, arrptr, player);
-            //printf("\nAfter play"); checkline
             display(arrptr);
             victory = check_win(arrptr);
         }
@@ -48,8 +46,6 @@ void OX_game()
     else
     {
         strcpy(state,arrptr[9]=='O'?player[0]:player[0]);
-        /*state[0] =(arrptr[9]=='O'?player[0]:player[1]);
-        state[1] = '\0';*/
     }
     printf("\nGame complete %s won", state);
     display(arrptr);
@@ -72,16 +68,16 @@ void display(char *arrptr)
     }
     else
     {
-        printf("\n\t|\t %c|\t%c| \t%c|", arrptr[0] == 0 ? '_' : arrptr[0], arrptr[1] == 0 ? '_' : arrptr[1], arrptr[2] == 0 ? '_' : arrptr[2]);
+        printf("\n\t|\t %c|\t%c| \t%c|", arrptr[0] == 0 ? '1' : arrptr[0], arrptr[1] == 0 ? '2' : arrptr[1], arrptr[2] == 0 ? '3' : arrptr[2]);
         printf("\n\t|_________|______|_______|");
-        printf("\n\t|\t %c|\t%c| \t%c|", arrptr[3] == 0 ? '_' : arrptr[3], arrptr[4] == 0 ? '_' : arrptr[4], arrptr[5] == 0 ? '_' : arrptr[5]);
+        printf("\n\t|\t %c|\t%c| \t%c|", arrptr[3] == 0 ? '4' : arrptr[3], arrptr[4] == 0 ? '5' : arrptr[4], arrptr[5] == 0 ? '6' : arrptr[5]);
         printf("\n\t|_________|______|_______|");
-        printf("\n\t|\t %c|\t%c| \t%c|", arrptr[6] == 0 ? '_' : arrptr[6], arrptr[7] == 0 ? '_' : arrptr[7], arrptr[8] == 0 ? '_' : arrptr[8]);
+        printf("\n\t|\t %c|\t%c| \t%c|", arrptr[6] == 0 ? '7' : arrptr[6], arrptr[7] == 0 ? '8' : arrptr[7], arrptr[8] == 0 ? '9' : arrptr[8]);
     }
 }
 int check_win(char *arrptr)
 {
-    int i = 0, j = 0, serch_value = 0;
+    int i = 0, j = 0;
     char current;
     for (i = 0; i < 9; i += 3)
     {
@@ -94,7 +90,6 @@ int check_win(char *arrptr)
         }
         if (j == i + 3)
         {
-            printf("\nFirst loop");
             arrptr[9] = arrptr[i];
             return 1;
         }
@@ -110,27 +105,21 @@ int check_win(char *arrptr)
         }
         if (j == i + 9)
         {
-            printf("\nsecond loop");
             arrptr[9] = arrptr[i];
             return 1;
         }
     }
     if (arrptr[4] != 0 && ((arrptr[0] == arrptr[4] && arrptr[4] == arrptr[8]) || (arrptr[2] == arrptr[4] && arrptr[4] == arrptr[6])))
     {
-        printf("\nThird loop");
         arrptr[9] = arrptr[4];
         return 1;
     }
-    serch_value = li_serch(arrptr);
-    return serch_value;
+    return li_serch(arrptr);
 }
 void play(int turn, char *arrptr, char **player)
 {
-    //printf("\nGot IN PLAY"); CHeck line
     int mark = 0;
     printf("\n%s's turn", player[((turn % 2)+1)%2]);
-    //printf("\n%s's turn", player[((turn % 2)+1)%2]);//Error Here was caused by 
-    //scanf("%s", &player[i]); at line 31 changed it to scanf("%s", player[i]); 
     printf("\nENter Wheare to mark");
     scanf("%d", &mark);
     if (arrptr[mark - 1] != 0 || mark > 9 || mark < 1)
@@ -153,11 +142,10 @@ int li_serch(char *arrptr)
     {
         if (arrptr[i] == 0)
         {
-            printf("\nCheck%d", i + 1);
             return 0;
         }
     }
-    printf("\nSpace found to be full");
+    printf("\nIt's a Draw");
     arrptr[9] = 0;
     return 1;
 }
